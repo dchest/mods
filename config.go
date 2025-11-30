@@ -85,6 +85,7 @@ type Model struct {
 	Aliases        []string `yaml:"aliases"`
 	Fallback       string   `yaml:"fallback"`
 	ThinkingBudget int      `yaml:"thinking-budget,omitempty"`
+	ReasoningEffort string  `yaml:"reasoning-effort,omitempty"`
 }
 
 // API represents an API endpoint and its models.

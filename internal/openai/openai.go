@@ -20,6 +20,7 @@ var _ stream.Client = &Client{}
 // Client is the openai client.
 type Client struct {
 	*openai.Client
+	ReasoningEffort openai.ReasoningEffort
 }
 
 // Config represents the configuration for the OpenAI API client.
@@ -29,7 +30,8 @@ type Config struct {
 	HTTPClient interface {
 		Do(*http.Request) (*http.Response, error)
 	}
-	APIType string
+	APIType         string
+	ReasoningEffort string
 }
 
 // DefaultConfig returns the default configuration for the OpenAI API client.
@@ -60,7 +62,8 @@ func New(config Config) *Client {
 	}
 	client := openai.NewClient(opts...)
 	return &Client{
-		Client: &client,
+		Client:          &client,
+		ReasoningEffort: openai.ReasoningEffort(config.ReasoningEffort),
 	}
 }
 
@@ -91,6 +94,9 @@ func (c *Client) Request(ctx context.Context, request proto.Request) stream.Stre
 				OfJSONObject: &shared.ResponseFormatJSONObjectParam{},
 			}
 		}
+	}
+	if c.ReasoningEffort != "" {
+		body.ReasoningEffort = c.ReasoningEffort
 	}
 
 	s := &Stream{
