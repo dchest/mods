@@ -361,9 +361,15 @@ func (m *Mods) startCompletionCmd(content string) tea.Cmd {
 			if err != nil {
 				return modsError{err, "OpenAI authentication failed"}
 			}
+			if mod.ReasoningEffort != "" {
+				if mod.ReasoningEffort != "low" && mod.ReasoningEffort != "medium" && mod.ReasoningEffort != "high" {
+					return modsError{err: newUserErrorf("invalid reasoning effort: %s", mod.ReasoningEffort)}
+				}
+			}
 			ccfg = openai.Config{
-				AuthToken: key,
-				BaseURL:   api.BaseURL,
+				AuthToken:       key,
+				BaseURL:         api.BaseURL,
+				ReasoningEffort: mod.ReasoningEffort,
 			}
 		}
 
