@@ -841,7 +841,8 @@ func askInfo() error {
 				TitleFunc(func() string {
 					return fmt.Sprintf("Enter a prompt for %s/%s:", config.API, config.Model)
 				}, &config.Model).
-				Value(&config.Prefix),
+				Value(&config.Prefix).
+				ExternalEditor(false),
 		).WithHideFunc(func() bool {
 			return config.Prefix != ""
 		}),
